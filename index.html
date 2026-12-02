@@ -1,353 +1,505 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paturu Rachana | Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paturu Rachana | Portfolio</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #0b1120;
-      color: #e5e7eb;
-      line-height: 1.7;
-    }
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
 
-    header {
-      background: #111c32;
-      padding: 18px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
+        header {
+            background: #111c32;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
 
-    .logo {
-      color: #38bdf8;
-      font-size: 23px;
-      font-weight: bold;
-    }
+        .logo {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+        }
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 10px;
-      font-size: 14px;
-    }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
 
-    nav a:hover {
-      color: #38bdf8;
-    }
+        nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
 
-    section {
-      padding: 75px 10%;
-    }
+        nav a:hover {
+            color: #38bdf8;
+        }
 
-    .hero {
-      min-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-    }
+        section {
+            padding: 75px 10%;
+            scroll-margin-top: 80px;
+        }
 
-    .hero h1 {
-      font-size: 48px;
-      color: white;
-      margin: 12px 0;
-    }
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
 
-    .hero h2 {
-      color: #38bdf8;
-      font-size: 25px;
-    }
+        .hero h3 {
+            color: #38bdf8;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
 
-    .hero p {
-      max-width: 650px;
-      color: #cbd5e1;
-      margin: 15px 0 25px;
-    }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
 
-    .button {
-      display: inline-block;
-      background: #0284c7;
-      color: white;
-      padding: 11px 22px;
-      border-radius: 7px;
-      text-decoration: none;
-      margin-right: 10px;
-      margin-top: 10px;
-    }
+        .hero h2 {
+            color: #38bdf8;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
 
-    .button:hover {
-      background: #0369a1;
-    }
+        .hero p {
+            max-width: 650px;
+            color: #cbd5e1;
+            font-size: 17px;
+        }
 
-    .section-title {
-      font-size: 30px;
-      color: #38bdf8;
-      margin-bottom: 25px;
-    }
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
 
-    .card {
-      background: #14213a;
-      border: 1px solid #263954;
-      border-radius: 12px;
-      padding: 23px;
-      margin-bottom: 20px;
-    }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #38bdf8;
+            color: #0b1120;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
 
-    .card h3 {
-      color: #7dd3fc;
-      margin-bottom: 8px;
-    }
+        .btn:hover {
+            background: #0ea5e9;
+            transform: translateY(-3px);
+        }
 
-    .card p {
-      color: #cbd5e1;
-    }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #38bdf8;
+            color: #38bdf8;
+        }
 
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-    }
+        .section-title {
+            color: #38bdf8;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
 
-    .skill {
-      background: #14213a;
-      border: 1px solid #38bdf8;
-      color: #bae6fd;
-      padding: 10px 18px;
-      border-radius: 20px;
-    }
+        .about-text {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 17px;
+        }
 
-    .contact a {
-      color: #38bdf8;
-      text-decoration: none;
-    }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
 
-    footer {
-      text-align: center;
-      padding: 22px;
-      background: #111c32;
-      color: #94a3b8;
-    }
+        .card {
+            background: #14213a;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #263750;
+            transition: 0.3s;
+        }
 
-    @media(max-width: 700px) {
-      header {
-        flex-direction: column;
-        gap: 12px;
-      }
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+        }
 
-      nav {
-        text-align: center;
-      }
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
 
-      nav a {
-        display: inline-block;
-        margin: 5px;
-      }
+        .card p, .card li {
+            color: #cbd5e1;
+            font-size: 15px;
+        }
 
-      .hero h1 {
-        font-size: 35px;
-      }
+        .card ul {
+            padding-left: 20px;
+        }
 
-      section {
-        padding: 55px 7%;
-      }
-    }
-  </style>
+        .skill {
+            background: #14213a;
+            padding: 18px;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #263750;
+            color: #38bdf8;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            background: #1e3354;
+            transform: translateY(-4px);
+        }
+
+        .contact-info {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        .contact-info a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #111c32;
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                justify-content: center;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero h2 {
+                font-size: 20px;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">PATURU RACHANA</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#education">Education</a>
-    <a href="#internships">Internships</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+    <!-- Navigation -->
+    <header>
+        <div class="logo">PATURU RACHANA</div>
 
-<section class="hero" id="home">
-  <h2>Hello, Welcome to My Portfolio!</h2>
-  <h1>I'm Paturu Rachana</h1>
-  <h2>B.Tech IoT Student | Python | IoT Enthusiast</h2>
-  <p>
-    I am an Internet of Things student interested in Python programming,
-    IoT technologies, smart systems and problem-solving.
-    I enjoy learning new technologies and developing practical projects.
-  </p>
-  <div>
-    <a class="button" href="#projects">View My Projects</a>
-    <a class="button" href="#contact">Contact Me</a>
-  </div>
-</section>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#internships">Internships</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#strengths">Strengths</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-<section id="about">
-  <h2 class="section-title">About Me</h2>
-  <div class="card">
-    <p>
-      I am pursuing B.Tech in Internet of Things (IoT) at
-      Seshadri Rao Gudlavalleru Engineering College.
-      I have knowledge of Python, HTML, Excel Basics and IoT concepts.
-      I am looking to begin my career in a growth-oriented organization
-      where I can apply my skills, learn new technologies and contribute
-      to real-world projects.
-    </p>
-  </div>
-</section>
+    <!-- Home -->
+    <section class="hero" id="home">
+        <h3>Hello, Welcome to My Portfolio!</h3>
 
-<section id="education">
-  <h2 class="section-title">Education</h2>
+        <h1>I'm Paturu Rachana</h1>
 
-  <div class="card">
-    <h3>Bachelor of Technology - Internet of Things</h3>
-    <p>Seshadri Rao Gudlavalleru Engineering College</p>
-    <p>2023 - Present | CGPA: 8.4/10 (Pursuing)</p>
-  </div>
+        <h2>B.Tech IoT Student | Python | IoT Enthusiast</h2>
 
-  <div class="card">
-    <h3>Intermediate</h3>
-    <p>Sri Chaitanya Junior College, Nellore</p>
-    <p>2021 - 2023 | 96%</p>
-  </div>
+        <p>
+            I am an enthusiastic Internet of Things student interested in
+            Python programming, IoT technologies, and smart systems.
+            I enjoy learning new technologies, solving problems, and
+            developing innovative solutions.
+        </p>
 
-  <div class="card">
-    <h3>SSC</h3>
-    <p>Sri Sainadh High School, Varadapuram</p>
-    <p>2021 | 600 Marks</p>
-  </div>
-</section>
+        <div class="buttons">
+            <a href="#projects" class="btn">View My Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+    </section>
 
-<section id="internships">
-  <h2 class="section-title">Internships</h2>
+    <!-- About -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
 
-  <div class="card">
-    <h3>SmartBridge - AI/ML Internship</h3>
-    <p>
-      Gained practical knowledge of Artificial Intelligence
-      and Machine Learning concepts and applications.
-    </p>
-  </div>
+        <div class="about-text">
+            <p>
+                I am currently pursuing B.Tech in Internet of Things (IoT)
+                at Seshadri Rao Gudlavalleru Engineering College.
+                I have knowledge of Python, HTML, Excel basics, and
+                IoT fundamentals.
+            </p>
 
-  <div class="card">
-    <h3>SkillDzire - IoT Internship</h3>
-    <p>
-      Gained practical knowledge of IoT concepts,
-      connected devices, sensors and applications.
-    </p>
-  </div>
-</section>
+            <br>
 
-<section id="projects">
-  <h2 class="section-title">My Projects</h2>
+            <p>
+                I am passionate about technology and interested in
+                applying my technical knowledge to real-world problems.
+                My goal is to begin my career in a growth-oriented
+                organization where I can contribute my skills and
+                continue learning new technologies.
+            </p>
+        </div>
+    </section>
 
-  <div class="card">
-    <h3>Temperature and Humidity Logger</h3>
-    <p>
-      Developed a system to monitor and record temperature
-      and humidity using sensors.
-    </p>
-  </div>
+    <!-- Education -->
+    <section id="education">
+        <h2 class="section-title">My Education</h2>
 
-  <div class="card">
-    <h3>Next-Generation: Smart Crop Technologies</h3>
-    <p>
-      Explored modern smart farming technologies using IoT,
-      sensors, automation and data-driven methods to improve
-      crop monitoring, resource management and agricultural productivity.
-    </p>
-  </div>
-</section>
+        <div class="container">
 
-<section id="skills">
-  <h2 class="section-title">Technical Skills</h2>
+            <div class="card">
+                <h3>B.Tech - Internet of Things</h3>
+                <p>Seshadri Rao Gudlavalleru Engineering College</p>
+                <p>2023 - Present</p>
+                <p><strong>CGPA: 8.4 / 10</strong></p>
+                <p>Gudlavalleru, Andhra Pradesh</p>
+            </div>
 
-  <div class="skills">
-    <span class="skill">Python</span>
-    <span class="skill">HTML</span>
-    <span class="skill">Excel Basics</span>
-    <span class="skill">IoT Basics</span>
-  </div>
-</section>
+            <div class="card">
+                <h3>Intermediate</h3>
+                <p>Sri Chaitanya Junior College</p>
+                <p>2021 - 2023</p>
+                <p><strong>Percentage: 96%</strong></p>
+                <p>Nellore, Andhra Pradesh</p>
+            </div>
 
-<section id="certifications">
-  <h2 class="section-title">NPTEL Certifications</h2>
+            <div class="card">
+                <h3>SSC</h3>
+                <p>Sri Sainadh High School</p>
+                <p>2021</p>
+                <p><strong>Marks: 600</strong></p>
+                <p>Varadapuram, Andhra Pradesh</p>
+            </div>
 
-  <div class="card">
-    <h3>Human-Computer Interaction</h3>
-    <p>
-      Learned user-centered design, usability and principles
-      for developing user-friendly interfaces.
-    </p>
-  </div>
+        </div>
+    </section>
 
-  <div class="card">
-    <h3>Privacy and Security in Online Social Media</h3>
-    <p>
-      Studied privacy risks, security threats and data
-      protection in online social media.
-    </p>
-  </div>
-</section>
+    <!-- Internships -->
+    <section id="internships">
+        <h2 class="section-title">Internships</h2>
 
-<section id="strengths">
-  <h2 class="section-title">My Strengths</h2>
-  <div class="skills">
-    <span class="skill">Quick Learner</span>
-    <span class="skill">Teamwork</span>
-    <span class="skill">Good Communication</span>
-    <span class="skill">Self-Motivated</span>
-    <span class="skill">Hardworking</span>
-  </div>
-</section>
+        <div class="container">
 
-<section id="contact" class="contact">
-  <h2 class="section-title">Contact Me</h2>
+            <div class="card">
+                <h3>AI / ML Internship</h3>
+                <p><strong>Organization:</strong> SmartBridge</p>
+                <br>
+                <p>
+                    Gained practical knowledge of Artificial Intelligence
+                    and Machine Learning concepts and their applications.
+                </p>
+            </div>
 
-  <div class="card">
-    <p><strong>Email:</strong>
-      <a href="mailto:patururachana@gmail.com">
-        patururachana@gmail.com
-      </a>
-    </p>
+            <div class="card">
+                <h3>IoT Internship</h3>
+                <p><strong>Organization:</strong> SkillDzire</p>
+                <br>
+                <p>
+                    Gained practical knowledge of Internet of Things
+                    concepts, connected devices, sensors, and IoT applications.
+                </p>
+            </div>
 
-    <p><strong>LinkedIn:</strong>
-      <a href="https://www.linkedin.com/in/rachana-paturu-ab8b4d358"
-         target="_blank">
-        Visit My LinkedIn
-      </a>
-    </p>
+        </div>
+    </section>
 
-    <p><strong>GitHub:</strong>
-      <a href="https://github.com/Rachana-0410"
-         target="_blank">
-        Visit My GitHub
-      </a>
-    </p>
+    <!-- Projects -->
+    <section id="projects">
+        <h2 class="section-title">My Projects</h2>
 
-    <p><strong>Location:</strong> Kandamur, Andhra Pradesh</p>
-  </div>
-</section>
+        <div class="container">
 
-<footer>
-  <p>© 2026 Paturu Rachana | Personal Portfolio Website</p>
-</footer>
+            <div class="card">
+                <h3>Temperature and Humidity Logger</h3>
+                <p>
+                    Developed a project to monitor and record
+                    temperature and humidity values using sensors.
+                    It helps observe environmental conditions
+                    through sensor-based monitoring.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Next-Generation: Smart Crop Technologies</h3>
+                <p>
+                    Explored modern smart farming technologies using
+                    IoT, sensors, automation, and data-driven methods
+                    for crop monitoring, resource management, and
+                    improving agricultural productivity.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="container">
+
+            <div class="skill">Python</div>
+            <div class="skill">HTML</div>
+            <div class="skill">Excel Basics</div>
+            <div class="skill">IoT Basics</div>
+
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+        <h2 class="section-title">Certifications</h2>
+
+        <div class="container">
+
+            <div class="card">
+                <h3>Human-Computer Interaction</h3>
+                <p><strong>Platform:</strong> NPTEL</p>
+                <br>
+                <p>
+                    Learned about user-centered design, usability,
+                    and creating user-friendly interfaces.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Privacy and Security in Online Social Media</h3>
+                <p><strong>Platform:</strong> NPTEL</p>
+                <br>
+                <p>
+                    Learned about online privacy risks, security threats,
+                    and data protection concepts.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Strengths -->
+    <section id="strengths">
+        <h2 class="section-title">My Strengths</h2>
+
+        <div class="container">
+
+            <div class="skill">Quick Learner</div>
+            <div class="skill">Teamwork</div>
+            <div class="skill">Good Communication</div>
+            <div class="skill">Self-Motivated</div>
+            <div class="skill">Hardworking</div>
+
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2 class="section-title">Contact Me</h2>
+
+        <div class="contact-info">
+
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:patururachana@gmail.com">
+                    patururachana@gmail.com
+                </a>
+            </p>
+
+            <p>
+                <strong>LinkedIn:</strong>
+                <a href="https://www.linkedin.com/in/rachana-paturu-ab8b4d358"
+                   target="_blank" rel="noopener noreferrer">
+                    View LinkedIn Profile
+                </a>
+            </p>
+
+            <p>
+                <strong>GitHub:</strong>
+                <a href="https://github.com/Rachana-0410"
+                   target="_blank" rel="noopener noreferrer">
+                    View GitHub Profile
+                </a>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                Kandamur, Andhra Pradesh
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Paturu Rachana | Personal Portfolio Website</p>
+    </footer>
 
 </body>
 </html>
